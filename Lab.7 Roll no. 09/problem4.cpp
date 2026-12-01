@@ -48,7 +48,7 @@ void derived1::setvalue(int v){
     n2 = v;
     cout<<"seter function of derived1 class"<<endl;
 }
-int derived1::getnum1()const{
+int derived1::getnum()const{
     return n2;
 }
 derived1::~derived1(){
@@ -74,14 +74,21 @@ void derived2::setvalue(int v){
     n3 = v;
     cout<<"seter function of derived2 class"<<endl;
 }
-int derived2::getnum2()const{
+int derived2::getnum()const{
     return n3;
 }
 derived2::~derived2(){
    cout<<"destructor of derived2 class"<<endl;
 }
- 
-  ostream&operator<<(ostream& os , derived2& obj){
-      os << obj.getnum() <<" "<< obj.getnum1() <<" "<< obj.getnum2() <<" "<< endl;
+ ostream&operator<<( ostream& os ,const base& obj){
+      os <<  obj.getnum() <<" ";
       return os;
+  }
+ ostream&operator<<( ostream& os ,const derived1& obj){
+      os << static_cast<const base&> (obj);
+      return os<<" "<< obj.getnum() <<" ";
+  }
+  ostream&operator<<( ostream& os ,const derived2& obj){
+      os << static_cast<const derived1&>(obj);
+      return os <<" "<< obj.getnum() <<" "<< endl;;
   }
