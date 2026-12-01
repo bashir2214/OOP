@@ -18,7 +18,7 @@ using namespace std;
     derived1(int , int );
     derived1(const derived1&);
     derived1& operator=(const derived1&);
-   int getnum1()const;
+   int getnum()const;
     void setvalue(int);
  ~derived1();
  };
@@ -28,10 +28,11 @@ using namespace std;
     derived2(int , int , int );
     derived2(const derived2&);
     derived2& operator=(const derived2&);
-   int getnum2()const;
+   int getnum()const;
     void setvalue(int);
     ~derived2();
  };
- 
-   ostream&operator<<(ostream& os , derived2& obj);
+   ostream&operator<<(ostream& os ,const base& obj);
+   ostream&operator<<(ostream& os ,const derived1& obj);
+   ostream&operator<<(ostream& os ,const derived2& obj);
  #endif
